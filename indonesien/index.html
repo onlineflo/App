@@ -63,8 +63,8 @@ Object.entries(pts).forEach(([name,ll])=>{
  .bindTooltip(name,{permanent:true,direction:'top',offset:[0,-8],className:'lbl'});
 });
 map.fitBounds([[53,7],[-15,130]],{padding:[20,20]});
-<script>
-const items=[
+</script><script>
+ const items=[
 '7./8.8.2027 - Ankunft Denpasar, Airport-Hotel, Briefing',
 '9.8. - Flug Denpasar-Labuan Bajo, Ruteng, Liang Bua, Ruteng Puu',
 '10.8. - Bajawa, Ranamesee, Aimere',
@@ -84,5 +84,6 @@ const h=document.createElement('h2');h.textContent='Programm';
 const ul=document.createElement('ul');ul.style.lineHeight='1.7';
 items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
 const p=document.createElement('p');p.textContent='Florian & Marie (Verlaengerungsvariante): Rueckflug 23.8. Denpasar-Wien, Ankunft 24.8.';
-document.querySelector('.small').before(h,ul,p);
-</script></body></html>
+
+document.querySelector('.grid').after(h,ul,p);
+</script>
