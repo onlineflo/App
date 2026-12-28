@@ -54,7 +54,7 @@ h2{font-size:30px;font-weight:200;margin:0 0 8px}
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-var map=L.map('map',{scrollWheelZoom:false});
+var map=L.map('map',{scrollWheelZoom:false,zoomSnap:.1});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(map);
 var pts={Wien:[48.21,16.37],Taipei:[25.03,121.56],Denpasar:[-8.65,115.22],Flores:[-8.6,121.5],Lembata:[-8.4,123.5],Komodo:[-8.55,119.45]};
 var off={Wien:[-8,8],Taipei:[-8,8],Denpasar:[62,-8],Flores:[-8,-8],Lembata:[-8,18],Komodo:[54,20]};
