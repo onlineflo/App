@@ -1,89 +1,66 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Indonesien — Florian & Marie</title>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indonesien – Florian &amp; Marie</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;color:#142433;background:#f7f5f0}
-main{max-width:1180px;margin:auto;padding:42px 28px 64px}
-h1{font-size:52px;line-height:1.02;font-weight:200;letter-spacing:-.025em;margin:0 0 12px}
-.lead{font-size:23px;line-height:1.35;color:#526273;max-width:820px;margin:0 0 30px}
-#map{height:560px;border-radius:18px;overflow:hidden;border:1px solid #d8dee5}
-.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:15px;color:#526273;margin:14px 2px 42px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-section{background:#fff;border:1px solid #e2e6ea;border-radius:16px;padding:24px}
-h2{font-size:26px;font-weight:300;margin:0 0 14px;letter-spacing:-.01em}
-p,li{font-size:17px;line-height:1.5}ul{padding-left:20px;margin:0}.small{font-size:14px;color:#687888}
-.lbl{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:15px;background:rgba(255,255,255,.94);border:none;box-shadow:none;color:#16324a}.lbl:before{display:none}
-@media(max-width:820px){main{padding:28px 18px 48px}h1{font-size:38px}.lead{font-size:19px}#map{height:460px}.grid{grid-template-columns:1fr}}
-</style></head><body><main>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;color:#16324a;background:#f7f5ef}
+main{max-width:980px;margin:auto;padding:42px 28px 70px}
+h1{font-size:52px;line-height:1.02;font-weight:200;margin:0 0 14px;letter-spacing:-.02em}
+.lead{font-size:22px;line-height:1.4;color:#526273;margin:0 0 26px}
+#map{height:540px;border-radius:18px;overflow:hidden;border:1px solid #d8dee3;background:#dcebf5}
+.route{font-size:16px;line-height:1.5;color:#526273;margin:14px 2px 38px}
+h2{font-size:30px;font-weight:200;margin:0 0 8px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:18px 0;border-top:1px solid #dfe4e8}
+.date{font-size:17px;font-weight:400;color:#c0392b;white-space:nowrap}
+.what{font-size:18px;line-height:1.5}
+.what b{font-weight:400}
+.note{display:block;color:#526273;font-size:16px;margin-top:3px}
+.lbl{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;font-size:13px;color:#16324a;text-shadow:0 1px 2px #fff,0 -1px 2px #fff,1px 0 2px #fff,-1px 0 2px #fff;white-space:nowrap}
+@media(max-width:640px){main{padding:28px 18px 48px}h1{font-size:40px}.lead{font-size:19px}#map{height:420px}.timeline li{grid-template-columns:104px 1fr;gap:14px;padding:15px 0}.date{font-size:15px}.what{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
 <h1>Indonesien</h1>
-<p class="lead">Florian &amp; Marie · Wien über Taipei nach Bali, weiter nach Flores, Lembata und Komodo · August 2027</p>
-<div id="map"></div>
-<div class="legend"><span><b style="color:#c0392b">—</b> Flug Wien–Taipei–Denpasar</span><span><b style="color:#e07a3f">- -</b> Tour Flores · Lembata · Komodo</span><span>Karte: OpenStreetMap</span></div>
-<div class="grid">
-<section><h2>Hinflug</h2><ul>
-<li>Fr 6. August 2027, Wien 11:15</li>
-<li>China Airlines CI64 nach Taipei, Ankunft Sa 7. August 05:30</li>
-<li>Umstieg in Taipei</li>
-<li>CI771 Taipei 09:10 nach Denpasar, Ankunft Sa 7. August 14:35</li>
-<li>Alternative: Ankunft in Denpasar am So 8. August genügt</li>
-</ul><p class="small">Taipei–Denpasar: ca. 5 Stunden 20 Minuten Flugzeit.</p></section>
-<section><h2>Tour</h2><ul>
-<li>Flores, Lembata und Komodo</li>
-<li>7.–22. August 2027</li>
-<li>Mit Andrea Ercolani, vulkane-erleben</li>
-<li>Die letzten zwei Plätze für Florian und Marie</li>
-<li>Am Abend des 22. August zurück in Bali für die gesicherte Rückverbindung, oder verlängern</li>
-</ul></section>
-<section><h2>Rückflug</h2><ul>
-<li>Mo 23. August 2027, Denpasar 15:55</li>
-<li>China Airlines CI772 nach Taipei, Ankunft 21:20</li>
-<li>Umstieg in Taipei</li>
-<li>CI63 Taipei 23:35 nach Wien</li>
-<li>Ankunft Di 24. August 2027, 06:45</li>
-</ul></section>
-</div>
- 
-<p class="small" style="margin-top:28px">Stand: 28. Dezember 2026. Flüge noch nicht gebucht. Taiwan-Stopover wird noch entschieden.</p>
+<p class="lead">Florian &amp; Marie · Flores, Lembata und Komodo · 6.–24. August 2027</p>
+<div id="map" aria-label="Karte der Route Wien – Taipei – Denpasar – Flores – Lembata – Komodo"></div>
+<p class="route">Route: Wien – Taipei – Denpasar – Flores – Lembata – Komodo</p>
+<h2>Chronologie</h2>
+<ol class="timeline">
+<li><span class="date">6. August</span><span class="what"><b>Wien – Taipei:</b> China Airlines CI64, Abflug Wien 11:15 Uhr.</span></li>
+<li><span class="date">7. August</span><span class="what"><b>Taipei – Denpasar:</b> China Airlines CI771, Ankunft Denpasar 14:35 Uhr.<span class="note">Alternativ ist eine Ankunft in Denpasar am 8. August ausreichend. Flughafenhotel und Briefing vor Tourbeginn.</span></span></li>
+<li><span class="date">9. August</span><span class="what"><b>Denpasar – Labuan Bajo – Ruteng:</b> Flug nach Labuan Bajo, weiter nach Ruteng, Liang Bua und Ruteng Puu.</span></li>
+<li><span class="date">10. August</span><span class="what"><b>Ruteng – Bajawa:</b> Ranamesee und Aimere, Übernachtung in Bajawa.</span></li>
+<li><span class="date">11. August</span><span class="what"><b>Inerie:</b> Aufstieg ab 02:00 Uhr, ca. 1.100 Höhenmeter, Gipfel 2.245 m; Bena und heiße Quellen.</span></li>
+<li><span class="date">12. August</span><span class="what"><b>Bajawa – Moni:</b> Wawomudha, Soekarno-Museum in Ende, weiter nach Moni.</span></li>
+<li><span class="date">13. August</span><span class="what"><b>Kelimutu – Maumere:</b> Sonnenaufgang an den drei Kraterseen, weiter nach Maumere.</span></li>
+<li><span class="date">14. August</span><span class="what"><b>Egon:</b> Vulkanbesteigung ab Maumere.</span></li>
+<li><span class="date">15. August</span><span class="what"><b>Maumere – Larantuka:</b> Lewotobi-Aussichtspunkt, Übernachtung in Larantuka.</span></li>
+<li><span class="date">16. August</span><span class="what"><b>Larantuka – Lembata:</b> Speedboat nach Lembata, Lewotolo-Camp (Zelt).</span></li>
+<li><span class="date">17. August</span><span class="what"><b>Lewotolo – Lewoleba:</b> Sonnenaufgang am Nordkrater, weiter nach Lewoleba.</span></li>
+<li><span class="date">18. August</span><span class="what"><b>Lewoleba – Labuan Bajo – Kalor:</b> Flug nach Labuan Bajo, Einschiffung auf der Phinisi, Kalor mit Flughunden.</span></li>
+<li><span class="date">19. August</span><span class="what"><b>Padar und Komodo:</b> Padar, Komodowarane und Schnorcheln.</span></li>
+<li><span class="date">20. August</span><span class="what"><b>Manta / Turtle Point:</b> Schnorcheln; Andrea fliegt von Labuan Bajo nach Denpasar.</span></li>
+<li><span class="date">21. August</span><span class="what"><b>Andrea:</b> Weiterflug nach Europa.</span></li>
+<li><span class="date">22. August</span><span class="what"><b>Andrea:</b> Ankunft in Europa laut Programm.</span></li>
+<li><span class="date">23. August</span><span class="what"><b>Florian &amp; Marie, Verlängerung – Denpasar – Taipei:</b> China Airlines CI772, Abflug Denpasar 15:55 Uhr, Umstieg in Taipei auf CI63.</span></li>
+<li><span class="date">24. August</span><span class="what"><b>Taipei – Wien:</b> Ankunft Wien 06:45 Uhr mit CI63.</span></li>
+</ol>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const map=L.map('map',{scrollWheelZoom:false,worldCopyJump:true}).setView([20,72],2);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:12}).addTo(map);
-const pts={Wien:[48.11,16.57],Taipei:[25.08,121.23],Denpasar:[-8.75,115.17],Flores:[-8.65,121.0],Lembata:[-8.45,123.45],Komodo:[-8.55,119.45]};
-function arc(a,b,color,dash,lift){
- const A=pts[a],B=pts[b],ll=[];
- for(let t=0;t<=1.001;t+=.02) ll.push([A[0]+(B[0]-A[0])*t+Math.sin(t*Math.PI)*(lift||9),A[1]+(B[1]-A[1])*t]);
- L.polyline(ll,{color,weight:3.5,dashArray:dash||null,opacity:.95}).addTo(map);
-}
-arc('Wien','Taipei','#c0392b');arc('Taipei','Denpasar','#c0392b');
-arc('Denpasar','Komodo','#e07a3f','7 7',1.2);arc('Komodo','Flores','#e07a3f','7 7',.8);arc('Flores','Lembata','#e07a3f','7 7',.8);
-Object.entries(pts).forEach(([name,ll])=>{
- L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:name==='Wien'||name==='Taipei'||name==='Denpasar'?'#c0392b':'#e07a3f',fillOpacity:1}).addTo(map)
- .bindTooltip(name,{permanent:true,direction:'top',offset:[0,-8],className:'lbl'});
-});
-map.fitBounds([[53,7],[-15,130]],{padding:[20,20]});
-</script><script>
- const items=[
-'7./8.8.2027 - Ankunft Denpasar, Airport-Hotel, Briefing',
-'9.8. - Flug Denpasar-Labuan Bajo, Ruteng, Liang Bua, Ruteng Puu',
-'10.8. - Bajawa, Ranamesee, Aimere',
-'11.8. - Inerie ab 02:00, 1100 hm, 2245 m, Bena, heisse Quellen',
-'12.8. - Wawomudha, Ende (Soekarno-Museum), Moni',
-'13.8. - Kelimutu (drei Seen), Maumere Resort',
-'14.8. - Egon',
-'15.8. - Lewotobi-Aussichtspunkt, Larantuka',
-'16.8. - Speedboat nach Lembata, Lewotolo Camp (Zelt)',
-'17.8. - Lewotolo Nordkrater Sonnenaufgang, Lewoleba',
-'18.8. - Flug nach Labuan Bajo, Phinisi, Kalor Flughunde',
-'19.8. - Padar, Komodowarane, Schnorcheln',
-'20.8. - Manta/Turtle Point; Andrea: Flug Labuan Bajo-Denpasar/Bali',
-'21.8. - Andrea: Weiterflug nach Europa',
-'22.8. - Ankunft Europa laut Programm'];
-const h=document.createElement('h2');h.textContent='Programm';
-const ul=document.createElement('ul');ul.style.lineHeight='1.7';
-items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
-const p=document.createElement('p');p.textContent='Florian & Marie (Verlaengerungsvariante): Rueckflug 23.8. Denpasar-Wien, Ankunft 24.8.';
-
-document.querySelector('.grid').after(h,ul,p);
+var map=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(map);
+var pts={Wien:[48.21,16.37],Taipei:[25.03,121.56],Denpasar:[-8.65,115.22],Flores:[-8.6,121.5],Lembata:[-8.4,123.5],Komodo:[-8.55,119.45]};
+function arc(a,b,color,dash){var A=pts[a],B=pts[b],p=[],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy),k=.16,cx=mx-dy*k,cy=my+dx*k;for(var i=0;i<=60;i++){var t=i/60,u=1-t;p.push([u*u*A[0]+2*u*t*cx+t*t*B[0],u*u*A[1]+2*u*t*cy+t*t*B[1]])}L.polyline(p,{color:color,weight:3,opacity:.9,dashArray:dash||null}).addTo(map)}
+arc('Wien','Taipei','#c0392b');arc('Taipei','Denpasar','#c0392b');arc('Denpasar','Flores','#2471a3');arc('Flores','Lembata','#2471a3');arc('Lembata','Komodo','#2471a3','7 7');
+Object.keys(pts).forEach(function(n){L.circleMarker(pts[n],{radius:6,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).addTo(map);L.marker(pts[n],{icon:L.divIcon({className:'lbl',html:n,iconSize:null,iconAnchor:[-8,8]})}).addTo(map)});
+map.fitBounds([[-14,10],[54,130]]);
 </script>
+</body>
+</html>
