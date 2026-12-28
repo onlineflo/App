@@ -43,12 +43,13 @@ p,li{font-size:17px;line-height:1.5}ul{padding-left:20px;margin:0}.small{font-si
 <li>Ankunft Di 24. August 2027, 06:45</li>
 </ul></section>
 </div>
+ 
 <p class="small" style="margin-top:28px">Stand: 28. Dezember 2026. Flüge noch nicht gebucht. Taiwan-Stopover wird noch entschieden.</p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const map=L.map('map',{scrollWheelZoom:false,worldCopyJump:true}).setView([20,72],2);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:12}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:12}).addTo(map);
 const pts={Wien:[48.11,16.57],Taipei:[25.08,121.23],Denpasar:[-8.75,115.17],Flores:[-8.65,121.0],Lembata:[-8.45,123.45],Komodo:[-8.55,119.45]};
 function arc(a,b,color,dash,lift){
  const A=pts[a],B=pts[b],ll=[];
@@ -62,4 +63,26 @@ Object.entries(pts).forEach(([name,ll])=>{
  .bindTooltip(name,{permanent:true,direction:'top',offset:[0,-8],className:'lbl'});
 });
 map.fitBounds([[53,7],[-15,130]],{padding:[20,20]});
+<script>
+const items=[
+'7./8.8.2027 - Ankunft Denpasar, Airport-Hotel, Briefing',
+'9.8. - Flug Denpasar-Labuan Bajo, Ruteng, Liang Bua, Ruteng Puu',
+'10.8. - Bajawa, Ranamesee, Aimere',
+'11.8. - Inerie ab 02:00, 1100 hm, 2245 m, Bena, heisse Quellen',
+'12.8. - Wawomudha, Ende (Soekarno-Museum), Moni',
+'13.8. - Kelimutu (drei Seen), Maumere Resort',
+'14.8. - Egon',
+'15.8. - Lewotobi-Aussichtspunkt, Larantuka',
+'16.8. - Speedboat nach Lembata, Lewotolo Camp (Zelt)',
+'17.8. - Lewotolo Nordkrater Sonnenaufgang, Lewoleba',
+'18.8. - Flug nach Labuan Bajo, Phinisi, Kalor Flughunde',
+'19.8. - Padar, Komodowarane, Schnorcheln',
+'20.8. - Manta/Turtle Point; Andrea: Flug Labuan Bajo-Denpasar/Bali',
+'21.8. - Andrea: Weiterflug nach Europa',
+'22.8. - Ankunft Europa laut Programm'];
+const h=document.createElement('h2');h.textContent='Programm';
+const ul=document.createElement('ul');ul.style.lineHeight='1.7';
+items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+const p=document.createElement('p');p.textContent='Florian & Marie (Verlaengerungsvariante): Rueckflug 23.8. Denpasar-Wien, Ankunft 24.8.';
+document.querySelector('.small').before(h,ul,p);
 </script></body></html>
