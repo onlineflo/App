@@ -57,11 +57,11 @@ h2{font-size:30px;font-weight:200;margin:0 0 8px}
 var map=L.map('map',{scrollWheelZoom:false,zoomSnap:.1});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(map);
 var pts={Wien:[48.21,16.37],Taipei:[25.03,121.56],Denpasar:[-8.65,115.22],Flores:[-8.6,121.5],Lembata:[-8.4,123.5],Komodo:[-8.55,119.45]};
-var off={Wien:[-8,8],Taipei:[-8,8],Denpasar:[62,-8],Flores:[-8,-16],Lembata:[54,-8],Komodo:[54,20]};
+var off={Wien:[-8,8],Taipei:[-8,8],Denpasar:[62,-8],Flores:[-8,-16],Lembata:[-8,20],Komodo:[54,20]};
 function arc(a,b,color,dash){var A=pts[a],B=pts[b],p=[],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],k=.16,cx=mx-dy*k,cy=my+dx*k;for(var i=0;i<=60;i++){var t=i/60,u=1-t;p.push([u*u*A[0]+2*u*t*cx+t*t*B[0],u*u*A[1]+2*u*t*cy+t*t*B[1]])}L.polyline(p,{color:color,weight:3,opacity:.9,dashArray:dash||null}).addTo(map)}
 arc('Wien','Taipei','#c0392b');arc('Taipei','Denpasar','#c0392b');arc('Denpasar','Flores','#2471a3');arc('Flores','Lembata','#2471a3');arc('Lembata','Komodo','#2471a3','7 7');
 Object.keys(pts).forEach(function(n){L.circleMarker(pts[n],{radius:6,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).addTo(map);L.marker(pts[n],{icon:L.divIcon({className:'lbl',html:n,iconSize:null,iconAnchor:off[n]})}).addTo(map)});
-map.fitBounds([[-14,18],[55,148]]);
+map.fitBounds([[-14,8],[55,138]]);
 </script>
 </body>
 </html>
