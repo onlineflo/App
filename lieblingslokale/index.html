@@ -3,25 +3,25 @@
 <link href="https://cdn.jsdelivr.net/npm/@maptoolkit/maplibre-logo-control@1.0.0/dist/maplibre-logo-control.css" rel="stylesheet">
 <title>Florians persönlicher Lokalführer</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1a1a1a;background:#fff;font-weight:300}
-header{max-width:1180px;margin:auto;padding:28px 24px 4px}
+:root{--ease:cubic-bezier(.22,1,.36,1);--dur:520ms;--dur-fast:220ms}*{box-sizing:border-box}body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1a1a1a;background:#fff;font-weight:300}
+header{max-width:1180px;margin:auto;padding:28px 24px 4px;animation:hero-in 700ms var(--ease) both}@keyframes hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#0c6ca6}
 h1{font-size:clamp(30px,5vw,52px);font-weight:200;letter-spacing:-.02em;margin:6px 0 8px}
 .intro{max-width:720px;line-height:1.45;font-size:15px;color:#32373c;margin:0}
-.hero{max-width:1180px;margin:14px auto 0;padding:0 24px}.hero img{width:100%;height:min(36vh,340px);object-fit:cover;object-position:50% 68%;display:block}
+.hero{max-width:1180px;margin:14px auto 0;padding:0 24px;animation:hero-in 800ms var(--ease) 120ms both}.hero img{width:100%;height:min(36vh,340px);object-fit:cover;object-position:50% 68%;display:block}
 .credit{font-size:11px;color:#777;padding:4px 2px}
 .controls{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid #e6e6e6;z-index:5}
 .controls-in{max-width:1180px;margin:auto;padding:8px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select{font:inherit;font-size:14px;font-weight:300;padding:7px 11px;border:1px solid #ccc;border-radius:999px;background:#fff;color:#1a1a1a}
+input,select{font:inherit;font-size:14px;font-weight:300;padding:7px 11px;border:1px solid #ccc;border-radius:999px;background:#fff;color:#1a1a1a;transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}input:focus,select:focus{outline:none;border-color:#0c6ca6}select.active{background:#0c6ca6;border-color:#0c6ca6;color:#fff}
 input[type=search]{flex:1;min-width:200px}
 .chips{max-width:1180px;margin:auto;padding:0 24px 8px;display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+.chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}.chip:active{transform:scale(.96)}
 .chip.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 main{max-width:1180px;margin:auto;padding:14px 24px 40px}
-.count{color:#666;margin-bottom:10px;font-size:14px}
+.count{color:#666;margin-bottom:10px;font-size:15px;font-variant-numeric:tabular-nums;transition:color var(--dur-fast) var(--ease)}.count.pulse{color:#0c6ca6}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:#e6e6e6;border:1px solid #e6e6e6}
-.card{background:#fff;padding:14px;min-height:0;display:flex;flex-direction:column;gap:5px}
-.card:hover{background:#f8f9fa}
+.card{background:#fff;padding:14px;min-height:0;display:flex;flex-direction:column;gap:5px;transition:background-color var(--dur-fast) var(--ease)}.card:nth-child(-n+18){animation:card-in var(--dur) var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}@keyframes card-in{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+.card:hover{background:#f4f9fc}
 .cat{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#0c6ca6}
 .name{font-size:17px;font-weight:400;line-height:1.35}
 .name a{color:#1a1a1a;text-decoration:none}.name a:hover{color:#0c6ca6;text-decoration:underline}
@@ -30,7 +30,7 @@ main{max-width:1180px;margin:auto;padding:14px 24px 40px}
 .tag{font-size:12px;border:1px solid #ddd;border-radius:999px;padding:3px 9px;color:#444;cursor:pointer;background:#fff}
 .tag:hover{border-color:#0c6ca6;color:#0c6ca6}
 .bez{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
-.links{font-size:14px}.links a{color:#0c6ca6;text-decoration:none;margin-right:14px}.links a:hover{text-decoration:underline}
+.links{font-size:14px}.links a{color:#0c6ca6;text-decoration:none;margin-right:14px;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size var(--dur) var(--ease)}.links a:hover,.links a:focus-visible{background-size:100% 1px}
 footer{max-width:1180px;margin:auto;padding:0 24px 50px;color:#777;font-size:14px;line-height:1.6;border-top:1px solid #e6e6e6;padding-top:20px}
 #ftoggle{display:none;border:1px solid #1a1a1a;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
 @media(max-width:640px){
@@ -58,6 +58,7 @@ footer{max-width:1180px;margin:auto;padding:0 24px 50px;color:#777;font-size:14p
 .maplibregl-popup-content b{font-weight:500}
 .maplibregl-popup-content a{color:#0c6ca6;text-decoration:none}
 @media(max-width:640px){#mapwrap{padding:10px 10px 0}#map{height:52vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="eyebrow">Wien · Essen · Trinken</div><h1>Florians persönlicher Lokalführer</h1>
 <p class="intro">869 Lokale aus meiner Erinnerungen-Liste, Stand 26. Dezember 2026, 141 davon schon besucht. Nach Bezirk und Kategorie filtern, suchen, sortieren. Jeder Eintrag führt zur Website oder zur Google-Maps-Suche.</p></header>
@@ -89,6 +90,8 @@ Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).slice(0,18).forEach(([t,n])=>{
  let b=document.createElement('button');b.type='button';b.className='chip';b.dataset.tag=t;b.textContent=t+' '+n;
  b.onclick=()=>{activeTag=activeTag===t?'':t;limit=200;syncChips();render()};$('chips').appendChild(b)});
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let shownCount=null,countFrame=null;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateCount(target,suffix){cancelAnimationFrame(countFrame);const el=$('count'),from=shownCount===null?0:shownCount;shownCount=target;if(reducedMotion||from===target){el.textContent=target+' von '+DATA.length+' Lokalen'+suffix;return}el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),700);const start=performance.now(),dur=650;const tick=now=>{const t=Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,3);el.textContent=Math.round(from+(target-from)*e)+' von '+DATA.length+' Lokalen'+suffix;if(t<1)countFrame=requestAnimationFrame(tick)};countFrame=requestAnimationFrame(tick)}
 function render(){
  const terms=norm($('q').value).split(/\s+/).filter(Boolean),bez=$('bez').value,cat=$('cat').value,sort=$('sort').value;
  let rows=DATA.map((d,i)=>({...d,i})).filter(d=>{
@@ -97,12 +100,12 @@ function render(){
  if(sort=='az')rows.sort((a,b)=>a.n.localeCompare(b.n,'de'));
  if(sort=='bez')rows.sort((a,b)=>(a.b||99)-(b.b||99)||a.n.localeCompare(b.n,'de'));
  if(sort=='cat')rows.sort((a,b)=>a.c.localeCompare(b.c,'de')||a.n.localeCompare(b.n,'de'));
- $('count').textContent=rows.length+' von '+DATA.length+' Lokalen'+(activeTag?' · Tag: '+activeTag:'')+(rows.length>limit?' · zeige '+limit:'');
+ animateCount(rows.length,(activeTag?' · Tag: '+activeTag:'')+(rows.length>limit?' · zeige '+limit:''));['bez','cat'].forEach(id=>$(id).classList.toggle('active',!!$(id).value));
  window.__mapRows=rows;if(window.__updateMap)window.__updateMap(rows);
- $('grid').innerHTML=rows.length?rows.slice(0,limit).map(d=>{
+ $('grid').innerHTML=rows.length?rows.slice(0,limit).map((d,idx)=>{
   let clean=d.n.split('\n')[0].replace(/https?:\/\/\S+/g,'').replace(/#\d{4}/g,'').trim(); if(!clean) clean=(d.u||d.n).replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
   const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(clean+(d.t.includes('Außerhalb Wien')?'':' Wien'));
-  return `<article class="card"><div class="cat">${esc(d.c)}</div><div class="name"><a href="${esc(d.u||maps)}" target="_blank" rel="noopener">${esc(d.n)}</a></div>${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="links">${d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener">Website</a>`:''}<a href="${esc(maps)}" target="_blank" rel="noopener">Maps</a></div><div class="meta">${d.b?`<button type="button" class="tag bez" data-bez="${d.b}">${d.b}. Bezirk</button>`:''}${d.t.map(t=>`<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div></article>`}).join(''):'<div class="empty">Keine Lokale gefunden. Filter zurücksetzen oder Suche ändern.</div>';
+  return `<article class="card" style="--i:${Math.min(idx,14)}"><div class="cat">${esc(d.c)}</div><div class="name"><a href="${esc(d.u||maps)}" target="_blank" rel="noopener">${esc(d.n)}</a></div>${d.note?`<div class="note">${esc(d.note)}</div>`:''}<div class="links">${d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener">Website</a>`:''}<a href="${esc(maps)}" target="_blank" rel="noopener">Maps</a></div><div class="meta">${d.b?`<button type="button" class="tag bez" data-bez="${d.b}">${d.b}. Bezirk</button>`:''}${d.t.map(t=>`<button type="button" class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div></article>`}).join(''):'<div class="empty">Keine Lokale gefunden. Filter zurücksetzen oder Suche ändern.</div>';
  $('more').hidden=rows.length<=limit;
  $('more').textContent='Mehr anzeigen ('+(rows.length-limit)+' weitere)';
 }
